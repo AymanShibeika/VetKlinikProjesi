@@ -1,0 +1,14 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# Editör dosyaları
+.vs/
+.vscode/
+.idea/
+*.user
+
+# SQLite veritabanı (her makinede migration ile oluşturulur)
+*.db
+*.db-shm
+*.db-wal
