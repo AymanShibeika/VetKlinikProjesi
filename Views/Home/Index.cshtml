@@ -1,84 +1,21 @@
 @{
     ViewData["Title"] = "Ana Sayfa";
-
-    // Şimdilik sabit liste. Veritabanı eklenince Hizmet tablosundan gelecek.
-    var hizmetler = new[]
-    {
-        (Ad: "Muayene", Sure: 30, Ucret: 500),
-        (Ad: "Aşı", Sure: 15, Ucret: 300),
-        (Ad: "Kısırlaştırma", Sure: 90, Ucret: 3000),
-        (Ad: "Diş temizliği", Sure: 60, Ucret: 1500),
-        (Ad: "Tıraş ve bakım", Sure: 45, Ucret: 600)
-    };
+    var klinik = (Klinik)ViewBag.Klinik;
+    var hizmetler = (List<Hizmet>)ViewBag.Hizmetler;
 }
 
-<div class="p-4 mb-4 bg-light rounded-3">
-    <h1 class="display-6">VetKlinik Veteriner Kliniği</h1>
-    <p class="lead mb-3">
-        Evcil hayvanınız için online randevu alabilir, aşı ve muayene geçmişini takip edebilirsiniz.
-    </p>
-    <a class="btn btn-success" href="#hizmetler">Hizmetlerimiz</a>
-</div>
+<h2>@klinik.Ad</h2>
+<p>Çalışma saatleri: @klinik.AcilisSaati.ToString("HH:mm") - @klinik.KapanisSaati.ToString("HH:mm")</p>
 
-<div class="row g-4 mb-4">
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">1. Üye olun</h5>
-                <p class="card-text">Sisteme kayıt olup hesabınızla giriş yapın.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">2. Hayvanınızı ekleyin</h5>
-                <p class="card-text">Türü, ırkı, doğum tarihi ve kilosuyla kaydedin. Aşı bilgileri de burada tutulur.</p>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body">
-                <h5 class="card-title">3. Randevu alın</h5>
-                <p class="card-text">Hizmeti ve hekimi seçin, uygun saatlerden birine randevu oluşturun.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="row g-4">
-    <div class="col-lg-8" id="hizmetler">
-        <h4>Hizmetlerimiz</h4>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Hizmet</th>
-                    <th>Süre</th>
-                    <th>Ücret</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var h in hizmetler)
-                {
-                    <tr>
-                        <td>@h.Ad</td>
-                        <td>@h.Sure dk</td>
-                        <td>@h.Ucret TL</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-    <div class="col-lg-4">
-        <h4>Çalışma Saatleri</h4>
-        <ul class="list-group">
-            <li class="list-group-item d-flex justify-content-between">
-                <span>Pazartesi - Cuma</span><span>09:00 - 18:00</span>
-            </li>
-            <li class="list-group-item d-flex justify-content-between">
-                <span>Cumartesi - Pazar</span><span>Kapalı</span>
-            </li>
-        </ul>
-    </div>
-</div>
+<h4 class="mt-4">Hizmetlerimiz</h4>
+<table class="table table-sm table-striped">
+    <thead>
+        <tr><th>Hizmet</th><th>Süre</th><th>Ücret</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var h in hizmetler)
+        {
+            <tr><td>@h.Ad</td><td>@h.SureDakika dk</td><td>@h.Ucret.ToString("N0") TL</td></tr>
+        }
+    </tbody>
+</table>

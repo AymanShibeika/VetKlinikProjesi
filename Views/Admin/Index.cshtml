@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<h2>Yönetim Paneli</h2>
+
+<div class="row g-3 mt-2">
+    <div class="col-md">
+        <div class="card text-center"><div class="card-body">
+            <div class="fs-2">@ViewBag.HizmetSayisi</div><div>Hizmet</div>
+        </div></div>
+    </div>
+    <div class="col-md">
+        <div class="card text-center"><div class="card-body">
+            <div class="fs-2">@ViewBag.VeterinerSayisi</div><div>Veteriner</div>
+        </div></div>
+    </div>
+    <div class="col-md">
+        <div class="card text-center"><div class="card-body">
+            <div class="fs-2">@ViewBag.HayvanSayisi</div><div>Evcil Hayvan</div>
+        </div></div>
+    </div>
+    <div class="col-md">
+        <div class="card text-center"><div class="card-body">
+            <div class="fs-2">@ViewBag.RandevuSayisi</div><div>Randevu</div>
+        </div></div>
+    </div>
+    <div class="col-md">
+        <div class="card text-center border-warning"><div class="card-body">
+            <div class="fs-2">@ViewBag.BekleyenSayisi</div><div>Onay Bekleyen</div>
+        </div></div>
+    </div>
+</div>
