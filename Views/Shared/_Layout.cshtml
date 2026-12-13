@@ -26,7 +26,14 @@
                         @* Ödev B: menü rol bazlı *@
                         @if (User.IsInRole("Admin"))
                         {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-controller="Admin" asp-action="Index">Yönetim</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">Yönetim</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="Index">Panel</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Admin" asp-action="KlinikAyarlari">Klinik Ayarları</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Hizmet" asp-action="Index">Hizmetler</a></li>
+                                </ul>
+                            </li>
                         }
                     </ul>
                     <ul class="navbar-nav">
@@ -55,6 +62,13 @@
             {
                 <div class="alert alert-success alert-dismissible fade show">
                     @TempData["Mesaj"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Hata"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show">
+                    @TempData["Hata"]
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             }
