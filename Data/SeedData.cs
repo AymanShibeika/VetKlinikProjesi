@@ -7,7 +7,7 @@ namespace VetKlinik.Data;
 public static class SeedData
 {
     // Öğrenci numarası buraya yazılacak
-    public const string AdminEmail = "OGRENCINUMARASI@sakarya.edu.tr";
+    public const string AdminEmail = "B231210581@sakarya.edu.tr";
     public const string AdminSifre = "sau";
 
     public static async Task Baslat(IServiceProvider services)

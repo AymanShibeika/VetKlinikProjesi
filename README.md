@@ -1,9 +1,9 @@
 # VetKlinik - Veteriner Kliniği Randevu ve Hasta Takip Sistemi
 
-Öğrenci No: OGRENCINUMARASI
-Ad Soyad: AD SOYAD
-Ders Grubu: GRUP
-GitHub: https://github.com/KULLANICI/VetKlinik
+Öğrenci No: B231210581
+Ad Soyad: Ayman Shibeika Abdin Mohamed
+Ders Grubu: 1.B
+GitHub: https://github.com/AymanShibeika/VetKlinikProjesi
 
 Bu proje Web Programlama dersi için hazırlandı. Bir veteriner kliniğinin hizmetlerini, veterinerlerini, hayvan sahiplerini, evcil hayvanlarını ve randevularını yönetir.
 
