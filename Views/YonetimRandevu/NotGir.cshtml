@@ -1,0 +1,27 @@
+@model MuayeneNotuVM
+@{
+    ViewData["Title"] = "Muayene Notu";
+    var randevu = (Randevu)ViewBag.Randevu;
+}
+
+<h2>Muayene Notu</h2>
+<p>@randevu.EvcilHayvan!.Ad - @randevu.Hizmet!.Ad - @randevu.Baslangic.ToString("dd.MM.yyyy HH:mm")</p>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="NotGir" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="RandevuId" />
+            <div class="mb-3">
+                <label asp-for="MuayeneNotu" class="form-label"></label>
+                <textarea asp-for="MuayeneNotu" class="form-control" rows="5"></textarea>
+                <span asp-validation-for="MuayeneNotu" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Geri</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

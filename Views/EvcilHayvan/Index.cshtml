@@ -1,0 +1,34 @@
+@model List<EvcilHayvan>
+@{
+    ViewData["Title"] = "Hayvanlarım";
+}
+
+<h2>Hayvanlarım</h2>
+<a asp-action="Ekle" class="btn btn-primary mb-3">Yeni Hayvan</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Adı</th><th>Tür</th><th>Irk</th><th>Doğum Tarihi</th><th>Kilo</th><th>Aşı</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var h in Model)
+        {
+            <tr>
+                <td>@h.Ad</td>
+                <td>@h.Tur</td>
+                <td>@h.Irk</td>
+                <td>@h.DogumTarihi.ToString("dd.MM.yyyy")</td>
+                <td>@h.Kilo kg</td>
+                <td><a asp-controller="AsiKaydi" asp-action="Index" asp-route-hayvanId="@h.Id">@h.Asilar.Count kayıt</a></td>
+                <td class="text-end">
+                    <a asp-action="Duzenle" asp-route-id="@h.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@h.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="7" class="text-muted">Henüz hayvan eklemediniz.</td></tr>
+        }
+    </tbody>
+</table>

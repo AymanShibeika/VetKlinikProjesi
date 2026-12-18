@@ -1,0 +1,15 @@
+@model Randevu
+@{
+    ViewData["Title"] = "Randevu İptal";
+}
+
+<h2>Randevu İptal</h2>
+<div class="alert alert-warning">
+    <strong>@Model.EvcilHayvan!.Ad</strong> için @Model.Baslangic.ToString("dd.MM.yyyy HH:mm") tarihli
+    <strong>@Model.Hizmet!.Ad</strong> randevusu (@Model.Veteriner!.AdSoyad) iptal edilsin mi?
+</div>
+<form asp-action="Iptal" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">İptal Et</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

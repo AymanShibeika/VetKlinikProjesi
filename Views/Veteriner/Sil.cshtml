@@ -1,0 +1,14 @@
+@model Veteriner
+@{
+    ViewData["Title"] = "Veteriner Sil";
+}
+
+<h2>Veteriner Sil</h2>
+<div class="alert alert-warning">
+    <strong>@Model.AdSoyad</strong> (@Model.Kullanici?.Email) silinsin mi? Kullanıcı hesabı da silinecek.
+</div>
+<form asp-action="Sil" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Sil</button>
+    <a asp-action="Index" class="btn btn-secondary">Vazgeç</a>
+</form>

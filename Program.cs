@@ -1,9 +1,15 @@
 using System.Globalization;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.EntityFrameworkCore;
 using VetKlinik.Data;
+using VetKlinik.Mcp;
 using VetKlinik.Models;
+using VetKlinik.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,11 +33,48 @@ builder.Services.AddIdentity<Kullanici, IdentityRole>(options =>
 })
 .AddEntityFrameworkStores<AppDbContext>();
 
+builder.Services.AddScoped<RandevuServisi>();
+builder.Services.AddScoped<AsiServisi>();
+builder.Services.AddScoped<RaporServisi>();
+
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Hesap/Giris";
     options.AccessDeniedPath = "/Hesap/YetkisizErisim";
+
+    // Ödev 5: API isteklerinde giriş sayfasına yönlendirme yerine 401/403 dönülür
+    options.Events.OnRedirectToLogin = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+            context.Response.StatusCode = 401;
+        else
+            context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+            context.Response.StatusCode = 403;
+        else
+            context.Response.Redirect(context.RedirectUri);
+        return Task.CompletedTask;
+    };
 });
+
+// Ödev 6: MCP sunucusu, kişisel token ile korunur
+builder.Services.AddAuthentication()
+    .AddScheme<AuthenticationSchemeOptions, McpTokenHandler>("McpToken", null);
+builder.Services.AddAuthorization(o => o.AddPolicy("Mcp",
+    p => p.AddAuthenticationSchemes("McpToken").RequireAuthenticatedUser()));
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .AddAuthorizationFilters()
+    .WithTools<VetKlinikAraclari>(new JsonSerializerOptions(JsonSerializerDefaults.Web)
+    {
+        // Türkçe karakterler \u015F gibi kaçış dizisine çevrilmesin
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        TypeInfoResolver = new DefaultJsonTypeInfoResolver()
+    });
 
 var app = builder.Build();
 
@@ -63,6 +106,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapMcp("/mcp").RequireAuthorization("Mcp");
 
 app.MapControllerRoute(
     name: "default",

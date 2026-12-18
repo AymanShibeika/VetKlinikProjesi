@@ -53,4 +53,10 @@ public class AdminController : Controller
         TempData["Mesaj"] = "Klinik bilgileri kaydedildi.";
         return RedirectToAction(nameof(KlinikAyarlari));
     }
+
+    // Ödev 5: sayfa veriyi /api/raporlar/hizmet-ciro adresinden jQuery ile alır
+    public IActionResult Rapor()
+    {
+        return View();
+    }
 }

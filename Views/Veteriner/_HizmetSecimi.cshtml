@@ -1,0 +1,12 @@
+@model List<int>
+
+<div class="mb-3">
+    <label class="form-label d-block">Verdiği Hizmetler</label>
+    @foreach (var h in (List<Hizmet>)ViewBag.Hizmetler)
+    {
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="SeciliHizmetIdler" value="@h.Id" id="hizmet_@h.Id" checked="@Model.Contains(h.Id)" />
+            <label class="form-check-label" for="hizmet_@h.Id">@h.Ad</label>
+        </div>
+    }
+</div>

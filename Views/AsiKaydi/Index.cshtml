@@ -1,0 +1,46 @@
+@model EvcilHayvan
+@{
+    ViewData["Title"] = "Aşı Kayıtları";
+    var bugun = DateOnly.FromDateTime(DateTime.Today);
+}
+
+<h2>@Model.Ad - Aşı Kayıtları</h2>
+<a asp-action="Ekle" asp-route-hayvanId="@Model.Id" class="btn btn-primary mb-3">Yeni Aşı</a>
+<a asp-controller="EvcilHayvan" asp-action="Index" class="btn btn-secondary mb-3">Hayvanlarım</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Aşı</th><th>Yapıldığı Tarih</th><th>Sonraki Doz</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model.Asilar.OrderByDescending(a => a.YapildigiTarih))
+        {
+            <tr>
+                <td>@a.AsiAdi</td>
+                <td>@a.YapildigiTarih.ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (a.SonrakiDozTarihi != null)
+                    {
+                        @a.SonrakiDozTarihi.Value.ToString("dd.MM.yyyy")
+                        if (a.SonrakiDozTarihi >= bugun)
+                        {
+                            <span class="badge bg-info text-dark">Yaklaşan</span>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+                <td class="text-end">
+                    <a asp-action="Duzenle" asp-route-id="@a.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+        @if (Model.Asilar.Count == 0)
+        {
+            <tr><td colspan="4" class="text-muted">Aşı kaydı yok.</td></tr>
+        }
+    </tbody>
+</table>

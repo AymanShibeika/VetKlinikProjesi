@@ -1,0 +1,55 @@
+@model RandevuAlVM
+@{
+    ViewData["Title"] = "Randevu Al";
+}
+
+<h2>Randevu Al</h2>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Al" method="post">
+            <partial name="_Form" model="Model" />
+            <button type="button" id="btnUygun" class="btn btn-outline-primary">Uygun saatleri göster</button>
+            <button type="submit" class="btn btn-primary">Randevu Al</button>
+            <a asp-action="Index" class="btn btn-secondary">Geri</a>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <div id="uygunSaatler"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Ödev 5: API'den uygun saatler jQuery ile alınır, tıklanan saat forma yazılır
+        $("#btnUygun").click(function () {
+            var kutu = $("#uygunSaatler").empty();
+            var hizmetId = $("#HizmetId").val();
+            var tarih = $("#Tarih").val();
+            if (!hizmetId || !tarih) {
+                kutu.html('<div class="alert alert-warning">Önce hizmet ve tarih seçiniz.</div>');
+                return;
+            }
+
+            $.getJSON("/api/veterinerler/uygun", { hizmetId: hizmetId, tarih: tarih }, function (saatler) {
+                if (saatler.length === 0) {
+                    kutu.html('<div class="alert alert-info">Bu gün için uygun saat yok.</div>');
+                    return;
+                }
+                kutu.append("<h5>Uygun saatler</h5>");
+                $.each(saatler, function (i, s) {
+                    var saat = s.baslangic.substring(11, 16);
+                    $("<button type='button' class='btn btn-sm btn-outline-success m-1'>")
+                        .text(saat + " - " + s.veterinerAdi)
+                        .click(function () {
+                            $("#VeterinerId").val(s.veterinerId);
+                            $("#Saat").val(saat);
+                        })
+                        .appendTo(kutu);
+                });
+            }).fail(function (xhr) {
+                kutu.html($('<div class="alert alert-danger">').text(xhr.responseText));
+            });
+        });
+    </script>
+}

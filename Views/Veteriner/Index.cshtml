@@ -1,0 +1,29 @@
+@model List<Veteriner>
+@{
+    ViewData["Title"] = "Veterinerler";
+}
+
+<h2>Veterinerler</h2>
+<a asp-action="Ekle" class="btn btn-primary mb-3">Yeni Veteriner</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Ad Soyad</th><th>Uzmanlık</th><th>E-posta</th><th>Hizmetler</th><th>Müsaitlik</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.AdSoyad</td>
+                <td>@v.Uzmanlik</td>
+                <td>@v.Kullanici?.Email</td>
+                <td>@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</td>
+                <td>@v.Musaitlikler.Count gün/saat</td>
+                <td class="text-end">
+                    <a asp-action="Duzenle" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">Düzenle</a>
+                    <a asp-action="Sil" asp-route-id="@v.Id" class="btn btn-sm btn-outline-danger">Sil</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

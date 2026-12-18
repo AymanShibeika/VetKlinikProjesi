@@ -1,0 +1,66 @@
+@{
+    ViewData["Title"] = "Hizmet Ciro Raporu";
+}
+
+<h2>Hizmet Ciro Raporu</h2>
+<p class="text-muted">Onaylanan ve tamamlanan randevular hizmete göre gruplanır.</p>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label for="baslangic" class="form-label">Başlangıç</label>
+        <input type="date" id="baslangic" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label for="bitis" class="form-label">Bitiş</label>
+        <input type="date" id="bitis" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="button" id="btnGetir" class="btn btn-primary">Göster</button>
+    </div>
+</div>
+
+<table class="table table-striped" style="max-width: 700px">
+    <thead>
+        <tr><th>Hizmet</th><th class="text-end">Randevu Sayısı</th><th class="text-end">Toplam Ciro</th></tr>
+    </thead>
+    <tbody id="raporSatirlari"></tbody>
+    <tfoot>
+        <tr class="fw-bold"><td>Toplam</td><td class="text-end" id="toplamSayi"></td><td class="text-end" id="toplamCiro"></td></tr>
+    </tfoot>
+</table>
+
+@section Scripts {
+    <script>
+        function raporGetir() {
+            var parametreler = {};
+            if ($("#baslangic").val()) parametreler.baslangic = $("#baslangic").val();
+            if ($("#bitis").val()) parametreler.bitis = $("#bitis").val();
+
+            $.getJSON("/api/raporlar/hizmet-ciro", parametreler, function (veri) {
+                var tablo = $("#raporSatirlari").empty();
+                var toplamSayi = 0, toplamCiro = 0;
+
+                if (veri.length === 0) {
+                    tablo.append('<tr><td colspan="3" class="text-muted">Kayıt yok.</td></tr>');
+                }
+                $.each(veri, function (i, satir) {
+                    toplamSayi += satir.randevuSayisi;
+                    toplamCiro += satir.toplamCiro;
+                    var tr = $("<tr>");
+                    tr.append($("<td>").text(satir.hizmetAdi));
+                    tr.append($("<td class='text-end'>").text(satir.randevuSayisi));
+                    tr.append($("<td class='text-end'>").text(satir.toplamCiro.toLocaleString("tr-TR") + " TL"));
+                    tablo.append(tr);
+                });
+
+                $("#toplamSayi").text(toplamSayi);
+                $("#toplamCiro").text(toplamCiro.toLocaleString("tr-TR") + " TL");
+            }).fail(function () {
+                alert("Rapor alınamadı.");
+            });
+        }
+
+        $("#btnGetir").click(raporGetir);
+        raporGetir();
+    </script>
+}

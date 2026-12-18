@@ -1,0 +1,60 @@
+@using System.Globalization
+@model VeterinerDuzenleVM
+@{
+    ViewData["Title"] = "Veteriner Düzenle";
+    var musaitlikler = (List<Musaitlik>)ViewBag.Musaitlikler;
+}
+
+<h2>Veteriner Düzenle</h2>
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Duzenle" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="mb-3">
+                <label asp-for="AdSoyad" class="form-label"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Uzmanlik" class="form-label"></label>
+                <input asp-for="Uzmanlik" class="form-control" />
+                <span asp-validation-for="Uzmanlik" class="text-danger"></span>
+            </div>
+            <partial name="_HizmetSecimi" model="Model.SeciliHizmetIdler" />
+            <button type="submit" class="btn btn-primary">Kaydet</button>
+            <a asp-action="Index" class="btn btn-secondary">Geri</a>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>Müsaitlik Saatleri</span>
+                <a asp-action="MusaitlikEkle" asp-route-id="@Model.Id" class="btn btn-sm btn-primary">Ekle</a>
+            </div>
+            <table class="table table-sm mb-0">
+                @foreach (var m in musaitlikler)
+                {
+                    <tr>
+                        <td class="ps-3">@CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(m.Gun)</td>
+                        <td>@m.Baslangic.ToString("HH:mm") - @m.Bitis.ToString("HH:mm")</td>
+                        <td class="text-end">
+                            <form asp-action="MusaitlikSil" asp-route-id="@m.Id" method="post">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                @if (musaitlikler.Count == 0)
+                {
+                    <tr><td class="ps-3 text-muted">Henüz müsaitlik eklenmedi.</td></tr>
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -19,6 +19,7 @@ public class HomeController : Controller
     {
         ViewBag.Klinik = _db.Klinikler.First();
         ViewBag.Hizmetler = _db.Hizmetler.OrderBy(h => h.Ad).ToList();
+        ViewBag.Veterinerler = _db.Veterinerler.Include(v => v.Hizmetler).OrderBy(v => v.AdSoyad).ToList();
         return View();
     }
 

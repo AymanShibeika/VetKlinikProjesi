@@ -55,5 +55,63 @@ public static class SeedData
         }
 
         await db.SaveChangesAsync();
+
+        // Ödev 2: iki örnek veteriner, hizmetleri ve hafta içi müsaitlikleri
+        if (!db.Veterinerler.Any())
+        {
+            var hafta = new[] { DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday };
+
+            var k1 = await KullaniciOlustur(userManager, "ayse@vetklinik.com", "Dr. Ayşe Yılmaz", "Veteriner");
+            db.Veterinerler.Add(new Veteriner
+            {
+                AdSoyad = "Dr. Ayşe Yılmaz",
+                Uzmanlik = "Küçük hayvan",
+                KullaniciId = k1.Id,
+                Hizmetler = db.Hizmetler.Where(h => h.Ad == "Muayene" || h.Ad == "Aşı" || h.Ad == "Diş temizliği").ToList(),
+                Musaitlikler = hafta.Select(g => new Musaitlik { Gun = g, Baslangic = new TimeOnly(9, 0), Bitis = new TimeOnly(17, 0) }).ToList()
+            });
+
+            var k2 = await KullaniciOlustur(userManager, "mehmet@vetklinik.com", "Dr. Mehmet Kaya", "Veteriner");
+            db.Veterinerler.Add(new Veteriner
+            {
+                AdSoyad = "Dr. Mehmet Kaya",
+                Uzmanlik = "Cerrahi",
+                KullaniciId = k2.Id,
+                Hizmetler = db.Hizmetler.Where(h => h.Ad == "Muayene" || h.Ad == "Kısırlaştırma" || h.Ad == "Tıraş ve bakım").ToList(),
+                Musaitlikler = hafta.Select(g => new Musaitlik { Gun = g, Baslangic = new TimeOnly(12, 0), Bitis = new TimeOnly(18, 0) }).ToList()
+            });
+
+            await db.SaveChangesAsync();
+        }
+
+        // Ödev 3: örnek hayvan sahibi, kedisi Pamuk ve iki aşı kaydı (biri yaklaşan doz)
+        if (!db.EvcilHayvanlar.Any())
+        {
+            var uye = await KullaniciOlustur(userManager, "uye@vetklinik.com", "Ali Demir", "Uye");
+            var bugun = DateOnly.FromDateTime(DateTime.Today);
+            db.EvcilHayvanlar.Add(new EvcilHayvan
+            {
+                Ad = "Pamuk",
+                Tur = "Kedi",
+                Irk = "Tekir",
+                DogumTarihi = new DateOnly(2022, 3, 10),
+                Kilo = 4.2m,
+                SahipId = uye.Id,
+                Asilar = new List<AsiKaydi>
+                {
+                    new AsiKaydi { AsiAdi = "Karma aşı", YapildigiTarih = bugun.AddDays(-400) },
+                    new AsiKaydi { AsiAdi = "Kuduz aşısı", YapildigiTarih = bugun.AddDays(-335), SonrakiDozTarihi = bugun.AddDays(30) }
+                }
+            });
+            await db.SaveChangesAsync();
+        }
+    }
+
+    private static async Task<Kullanici> KullaniciOlustur(UserManager<Kullanici> userManager, string email, string adSoyad, string rol)
+    {
+        var kullanici = new Kullanici { UserName = email, Email = email, AdSoyad = adSoyad };
+        await userManager.CreateAsync(kullanici, "sau");
+        await userManager.AddToRoleAsync(kullanici, rol);
+        return kullanici;
     }
 }

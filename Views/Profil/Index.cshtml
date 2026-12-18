@@ -1,0 +1,37 @@
+@model Kullanici
+@{
+    ViewData["Title"] = "Profil";
+}
+
+<h2>Profil</h2>
+<dl class="row" style="max-width: 600px">
+    <dt class="col-sm-4">Ad Soyad</dt>
+    <dd class="col-sm-8">@Model.AdSoyad</dd>
+    <dt class="col-sm-4">E-posta</dt>
+    <dd class="col-sm-8">@Model.Email</dd>
+</dl>
+
+<div class="card" style="max-width: 800px">
+    <div class="card-header">MCP Bağlantısı</div>
+    <div class="card-body">
+        <p>Bir yapay zeka istemcisini (ör. MCP Inspector) aşağıdaki bilgilerle bağlayabilirsiniz. İstemci yalnızca sizin verilerinizi görür.</p>
+        <dl class="row mb-3">
+            <dt class="col-sm-3">Adres</dt>
+            <dd class="col-sm-9"><code>@($"{Context.Request.Scheme}://{Context.Request.Host}/mcp")</code></dd>
+            <dt class="col-sm-3">Başlık</dt>
+            <dd class="col-sm-9">
+                @if (Model.McpToken != null)
+                {
+                    <code class="text-break">Authorization: Bearer @Model.McpToken</code>
+                }
+                else
+                {
+                    <span class="text-muted">Henüz token oluşturulmadı.</span>
+                }
+            </dd>
+        </dl>
+        <form asp-action="YeniToken" method="post">
+            <button type="submit" class="btn btn-primary">Yeni token üret</button>
+        </form>
+    </div>
+</div>

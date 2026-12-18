@@ -1,0 +1,66 @@
+@model List<Randevu>
+@{
+    ViewData["Title"] = "Randevu Yönetimi";
+    var seciliDurum = (RandevuDurumu?)ViewBag.Durum;
+}
+
+<h2>Randevu Yönetimi</h2>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-sm @(seciliDurum == null ? "btn-dark" : "btn-outline-dark")">Tümü</a>
+    @foreach (var d in Enum.GetValues<RandevuDurumu>())
+    {
+        <a asp-action="Index" asp-route-durum="@d" class="btn btn-sm @(seciliDurum == d ? "btn-dark" : "btn-outline-dark")">
+            <partial name="_DurumRozeti" model="d" />
+        </a>
+    }
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Tarih</th><th>Hayvan</th><th>Sahibi</th><th>Hizmet</th><th>Veteriner</th><th>Ücret</th><th>Durum</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var r in Model)
+        {
+            <tr>
+                <td>@r.Baslangic.ToString("dd.MM.yyyy HH:mm") - @r.Bitis.ToString("HH:mm")</td>
+                <td>@r.EvcilHayvan!.Ad (@r.EvcilHayvan.Tur)</td>
+                <td>@r.EvcilHayvan.Sahip?.AdSoyad</td>
+                <td>@r.Hizmet!.Ad</td>
+                <td>@r.Veteriner!.AdSoyad</td>
+                <td>@r.Ucret.ToString("N0") TL</td>
+                <td><partial name="_DurumRozeti" model="r.Durum" /></td>
+                <td class="text-end text-nowrap">
+                    @if (r.Durum == RandevuDurumu.Bekliyor)
+                    {
+                        <form asp-action="Onayla" asp-route-id="@r.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                        </form>
+                        <form asp-action="Reddet" asp-route-id="@r.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Reddet</button>
+                        </form>
+                    }
+                    @if (r.Durum == RandevuDurumu.Onaylandi)
+                    {
+                        <form asp-action="Tamamla" asp-route-id="@r.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-secondary">Tamamlandı</button>
+                        </form>
+                    }
+                    @if (r.Durum == RandevuDurumu.Tamamlandi && User.IsInRole("Veteriner"))
+                    {
+                        <a asp-action="NotGir" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">Muayene Notu</a>
+                    }
+                </td>
+            </tr>
+            @if (!string.IsNullOrEmpty(r.MuayeneNotu))
+            {
+                <tr><td colspan="8" class="small text-muted ps-4">Not: @r.MuayeneNotu</td></tr>
+            }
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="8" class="text-muted">Randevu yok.</td></tr>
+        }
+    </tbody>
+</table>

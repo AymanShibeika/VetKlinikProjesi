@@ -1,0 +1,37 @@
+@model RandevuAlVM
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="HayvanId" class="form-label"></label>
+    <select asp-for="HayvanId" asp-items="ViewBag.Hayvanlar" class="form-select">
+        <option value="">Seçiniz</option>
+    </select>
+    <span asp-validation-for="HayvanId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="HizmetId" class="form-label"></label>
+    <select asp-for="HizmetId" asp-items="ViewBag.Hizmetler" class="form-select">
+        <option value="">Seçiniz</option>
+    </select>
+    <span asp-validation-for="HizmetId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="VeterinerId" class="form-label"></label>
+    <select asp-for="VeterinerId" asp-items="ViewBag.Veterinerler" class="form-select">
+        <option value="">Seçiniz</option>
+    </select>
+    <span asp-validation-for="VeterinerId" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col mb-3">
+        <label asp-for="Tarih" class="form-label"></label>
+        <input asp-for="Tarih" class="form-control" />
+        <span asp-validation-for="Tarih" class="text-danger"></span>
+    </div>
+    <div class="col mb-3">
+        <label asp-for="Saat" class="form-label"></label>
+        <input asp-for="Saat" class="form-control" step="1800" />
+        <span asp-validation-for="Saat" class="text-danger"></span>
+    </div>
+</div>

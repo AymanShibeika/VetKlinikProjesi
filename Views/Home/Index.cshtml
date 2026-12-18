@@ -2,6 +2,7 @@
     ViewData["Title"] = "Ana Sayfa";
     var klinik = (Klinik)ViewBag.Klinik;
     var hizmetler = (List<Hizmet>)ViewBag.Hizmetler;
+    var veterinerler = (List<Veteriner>)ViewBag.Veterinerler;
 }
 
 <h2>@klinik.Ad</h2>
@@ -19,3 +20,19 @@
         }
     </tbody>
 </table>
+
+<h4 class="mt-4">Veterinerlerimiz</h4>
+<div class="row g-3">
+    @foreach (var v in veterinerler)
+    {
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@v.AdSoyad</h5>
+                    <p class="card-text text-muted mb-1">@v.Uzmanlik</p>
+                    <p class="card-text small">@string.Join(", ", v.Hizmetler.Select(h => h.Ad))</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
